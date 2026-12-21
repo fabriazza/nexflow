@@ -1,28 +1,83 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= I18n.locale %>">
   <head>
-    <title><%= content_for(:title) || "Nexflow" %></title>
+    <title><%= content_for(:title) ? "#{content_for(:title)} — Nexflow" : "Nexflow" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#07080a">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="min-h-screen bg-bg pb-14 text-text">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:bg-blue focus:px-3 focus:py-1 focus:text-bg"><%= t("app.name") %></a>
+
+    <header class="sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur">
+      <div class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
+        <div class="flex items-center gap-6">
+          <%= link_to root_path, class: "inline-flex items-center gap-2 text-text no-underline" do %>
+            <svg class="h-7 w-7" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="30" height="30" stroke="#1a1f26"/>
+              <path d="M6 20 L11 12 L16 20 L21 10 L26 20" stroke="#4da3ff" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="font-display text-2xl font-semibold leading-none tracking-[0.04em]">Nexflow</span>
+          <% end %>
+
+          <% if user_signed_in? %>
+            <nav class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Main">
+              <%= nav_link t("nav.dashboard"), root_path %>
+              <%= nav_link t("nav.readings"), consumptions_path, match: "/consumptions" %>
+              <%= nav_link t("nav.meters"), meters_path, match: "/meters" %>
+              <% if defined?(ingestion_sources_path) %>
+                <%= nav_link t("nav.sources"), ingestion_sources_path, match: "/ingestion_sources" %>
+              <% end %>
+              <% if defined?(tariffs_path) %>
+                <%= nav_link t("nav.tariffs"), tariffs_path, match: "/tariffs" %>
+              <% end %>
+              <% if defined?(settings_path) %>
+                <%= nav_link t("nav.settings"), settings_path, match: "/settings" %>
+              <% end %>
+            </nav>
+          <% end %>
+        </div>
+
+        <div class="flex items-center gap-4 text-[12px]">
+          <div class="flex items-center gap-1">
+            <% I18n.available_locales.each do |locale| %>
+              <%= link_to locale_label(locale), switch_locale_path(locale), class: "px-1 #{active_locale?(locale) ? 'text-text no-underline' : 'text-dim no-underline hover:text-text'}" %>
+            <% end %>
+          </div>
+          <% if user_signed_in? %>
+            <span class="hidden text-dim sm:inline"><%= current_user.email %></span>
+            <%= link_to t("nav.sign_out"), destroy_user_session_path, data: { turbo_method: :delete }, class: "link-quiet" %>
+          <% else %>
+            <%= link_to t("nav.sign_in"), new_user_session_path, class: "link-quiet" %>
+            <%= link_to t("nav.sign_up"), new_user_registration_path, class: "text-blue no-underline hover:underline" %>
+          <% end %>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="wrap py-6">
+      <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
+
+    <footer class="keybar">
+      <div class="wrap flex items-center justify-between gap-4 py-1.5 text-[11px] uppercase tracking-[0.12em] text-dim">
+        <span><%= t("app.footer") %></span>
+        <span class="hidden sm:inline">Nexflow</span>
+      </div>
+    </footer>
   </body>
 </html>

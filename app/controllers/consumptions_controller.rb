@@ -1,29 +1,33 @@
 class ConsumptionsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_consumption, only: [ :show, :edit, :update, :destroy ]
-  before_action :set_utility_types, only: [ :index, :new, :edit, :create, :update ]
+  before_action :set_meters, only: [ :index, :new, :edit, :create, :update ]
+
+  PER_PAGE = 50
 
   def index
-    @consumptions = current_user.consumptions.includes(:utility_type)
-    @consumptions = @consumptions.by_utility_type(params[:utility_type_id])
-                                 .from_date(params[:start_date])
-                                 .to_date(params[:end_date])
-                                 .order(reading_date: :desc, created_at: :desc)
-    @statistics = Consumption.calculate_statistics(@consumptions)
+    @utility_types = UtilityType.order(:name)
+    scope = filtered_consumptions
+    @total_count = scope.count
+    @page = [ params[:page].to_i, 1 ].max
+    @total_pages = [ (@total_count.to_f / PER_PAGE).ceil, 1 ].max
+    @consumptions = scope.order(recorded_at: :desc, created_at: :desc)
+                        .offset((@page - 1) * PER_PAGE)
+                        .limit(PER_PAGE)
+    @statistics = Consumption.calculate_statistics_with_date_range(scope, params[:start_date], params[:end_date])
   end
 
   def show
   end
 
   def new
-    @consumption = current_user.consumptions.build
+    @consumption = current_user.consumptions.build(recorded_at: Time.current, meter: @meters.first)
   end
 
   def create
     @consumption = current_user.consumptions.build(consumption_params)
-
     if @consumption.save
-      redirect_to @consumption, notice: "Consumption was successfully created."
+      redirect_to consumption_path(@consumption), notice: t("readings.created")
     else
       render :new, status: :unprocessable_entity
     end
@@ -34,7 +38,7 @@ class ConsumptionsController < ApplicationController
 
   def update
     if @consumption.update(consumption_params)
-      redirect_to @consumption, notice: "Consumption was successfully updated."
+      redirect_to consumption_path(@consumption), notice: t("readings.updated")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -42,7 +46,7 @@ class ConsumptionsController < ApplicationController
 
   def destroy
     @consumption.destroy
-    redirect_to consumptions_url, notice: "Consumption was successfully deleted."
+    redirect_to consumptions_path, notice: t("readings.deleted")
   end
 
   def monthly_summary
@@ -54,15 +58,31 @@ class ConsumptionsController < ApplicationController
 
   private
 
+  def filtered_consumptions
+    scope = current_user.consumptions.includes(meter: :utility_type)
+                     .by_utility_type(params[:utility_type_id])
+                     .from_date(params[:start_date])
+                     .to_date(params[:end_date])
+    if params[:meter_id].present?
+      meter_ids = current_user.meters.where(id: params[:meter_id]).select(:id)
+      scope = scope.where(meter_id: meter_ids)
+    end
+    scope
+  end
+
   def set_consumption
     @consumption = current_user.consumptions.find(params[:id])
   end
 
-  def set_utility_types
-    @utility_types = UtilityType.all
+  def set_meters
+    @meters = current_user.meters.includes(:utility_type).order(:name)
   end
 
   def consumption_params
-    params.require(:consumption).permit(:utility_type_id, :value, :reading_date)
+    permitted = params.require(:consumption).permit(:meter_id, :value, :recorded_at)
+    if permitted[:meter_id].present?
+      permitted[:meter_id] = current_user.meters.find_by(id: permitted[:meter_id])&.id
+    end
+    permitted
   end
 end

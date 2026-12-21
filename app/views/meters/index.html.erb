@@ -1,0 +1,56 @@
+<% content_for :title, t("meters.title") %>
+
+<div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <h1 class="font-display text-3xl font-semibold leading-none tracking-wide"><%= t("meters.title") %></h1>
+    <p class="mt-1 text-[12px] text-dim"><%= t("meters.subtitle") %></p>
+  </div>
+  <%= link_to t("meters.new"), new_meter_path, class: "btn btn-primary" %>
+</div>
+
+<div class="panel">
+  <% if @meters.any? %>
+    <div class="overflow-x-auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th><%= t("meters.name") %></th>
+            <th><%= t("meters.utility_type") %></th>
+            <th><%= t("meters.reading_mode") %></th>
+            <th><%= t("meters.unit") %></th>
+            <th><%= t("meters.readings_count") %></th>
+            <th><%= t("meters.last_recorded_at") %></th>
+            <th class="text-right"><%= t("common.actions") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @meters.each do |meter| %>
+            <tr>
+              <td>
+                <%= link_to meter.name, meter_path(meter), class: "text-text no-underline hover:text-blue" %>
+                <span class="text-dim">· <%= meter.slug %></span>
+              </td>
+              <td class="<%= utility_accent(meter.utility_type) %>"><%= meter.utility_type.display_name %></td>
+              <td><span class="badge"><%= t("meters.modes.#{meter.reading_mode}") %></span></td>
+              <td class="text-sub"><%= meter.unit %></td>
+              <td class="text-sub"><%= @readings_counts[meter.id] || 0 %></td>
+              <td class="text-sub"><%= meter.last_recorded_at ? l(meter.last_recorded_at, format: :short) : t("common.never") %></td>
+              <td class="text-right">
+                <div class="inline-flex items-center gap-2">
+                  <%= link_to t("common.edit"), edit_meter_path(meter), class: "link-quiet text-[12px]" %>
+                  <%= link_to t("common.delete"), meter_path(meter), data: { turbo_method: :delete, turbo_confirm: t("meters.delete_confirm") }, class: "text-danger text-[12px] no-underline hover:underline" %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="p-6">
+      <%= render "shared/empty", message: t("meters.no_records") do %>
+        <%= link_to t("meters.new"), new_meter_path, class: "btn btn-primary" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

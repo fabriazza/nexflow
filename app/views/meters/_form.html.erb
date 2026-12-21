@@ -1,0 +1,49 @@
+<%= form_with(model: meter, class: "space-y-4") do |form| %>
+  <% if meter.errors.any? %>
+    <div class="flash flash-alert" role="alert">
+      <p class="mb-1 font-medium"><%= pluralize(meter.errors.count, "error") %></p>
+      <ul class="list-disc space-y-0.5 pl-5">
+        <% meter.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, t("meters.name"), class: "label mb-1" %>
+    <%= form.text_field :name, required: true, class: "field" %>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div>
+      <%= form.label :slug, t("meters.slug"), class: "label mb-1" %>
+      <%= form.text_field :slug, class: "field", placeholder: "electricity" %>
+    </div>
+    <div>
+      <%= form.label :utility_type_id, t("meters.utility_type"), class: "label mb-1" %>
+      <%= form.select :utility_type_id, options_from_collection_for_select(@utility_types, :id, :display_name, meter.utility_type_id), { prompt: t("meters.utility_type") }, class: "field" %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div>
+      <%= form.label :reading_mode, t("meters.reading_mode"), class: "label mb-1" %>
+      <%= form.select :reading_mode, Meter.reading_modes.keys.map { |mode| [ t("meters.modes.#{mode}"), mode ] }, {}, class: "field" %>
+    </div>
+    <div>
+      <%= form.label :unit, t("meters.unit"), class: "label mb-1" %>
+      <%= form.text_field :unit, class: "field", placeholder: "kWh" %>
+    </div>
+  </div>
+
+  <label class="flex items-center gap-2 text-[12px] text-sub">
+    <%= form.check_box :active, class: "h-3.5 w-3.5 accent-[#4da3ff]" %>
+    <%= t("meters.active") %>
+  </label>
+
+  <div class="flex flex-wrap items-center gap-2 pt-2">
+    <%= form.submit class: "btn btn-primary" %>
+    <%= link_to t("common.cancel"), meters_path, class: "btn" %>
+  </div>
+<% end %>

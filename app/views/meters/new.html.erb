@@ -1,0 +1,7 @@
+<% content_for :title, t("meters.new") %>
+<div class="mx-auto max-w-lg">
+  <h1 class="mb-4 font-display text-3xl font-semibold leading-none tracking-wide"><%= t("meters.new") %></h1>
+  <div class="panel p-5">
+    <%= render "form", meter: @meter %>
+  </div>
+</div>

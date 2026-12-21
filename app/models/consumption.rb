@@ -14,6 +14,7 @@ class Consumption < ApplicationRecord
 
   scope :by_utility_type, ->(utility_type_id) { where(meter_id: Meter.where(utility_type_id: utility_type_id).select(:id)) if utility_type_id.present? }
   scope :by_meter, ->(slug_or_id) { where(meter_id: Meter.where(slug: slug_or_id).or(Meter.where(id: slug_or_id.to_i)).select(:id)) if slug_or_id.present? }
+  scope :recent_first, -> { order(recorded_at: :desc, created_at: :desc) }
   scope :from_date, ->(start_date) { where("consumptions.recorded_at >= ?", start_date) if start_date.present? }
   scope :to_date, ->(end_date) { where("consumptions.recorded_at <= ?", end_date.to_time.end_of_day) if end_date.present? }
 

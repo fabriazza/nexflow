@@ -1,1 +1,157 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/barlow-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/barlow-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-700.woff2") format("woff2");
+}
+
+@theme {
+  --color-bg: #07080a;
+  --color-panel: #0c0e12;
+  --color-panel2: #101318;
+  --color-rim: #121519;
+  --color-line: #1a1f26;
+  --color-text: #e6e8eb;
+  --color-sub: #9aa3ae;
+  --color-dim: #6b7480;
+  --color-faint: #3a414a;
+  --color-blue: #4da3ff;
+  --color-bluedim: #1d2733;
+  --color-amber: #f0b44c;
+  --color-danger: #ff6b6b;
+  --color-ok: #5fd68a;
+
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Barlow", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  a {
+    color: var(--color-blue);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  ::selection {
+    background: #1f3b5c;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+  input, select, textarea, button {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1180px] px-4 md:px-8;
+  }
+  .panel {
+    @apply border border-line bg-panel;
+  }
+  .panel-head {
+    @apply flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3;
+  }
+  .label {
+    @apply block text-[11px] font-medium uppercase tracking-[0.12em] text-dim;
+  }
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 border border-line bg-panel px-3 py-1.5 text-[13px] text-text transition-colors hover:border-faint hover:bg-rim;
+  }
+  .btn-primary {
+    @apply border-blue bg-blue text-bg hover:bg-blue hover:opacity-90;
+  }
+  .btn-danger {
+    @apply border-line text-danger hover:border-danger hover:bg-rim;
+  }
+  .btn-sm {
+    @apply px-2 py-1 text-[12px];
+  }
+  .field {
+    @apply w-full border border-line bg-bg px-3 py-2 text-[13px] text-text placeholder:text-faint focus:border-blue focus:outline-none;
+  }
+  .table {
+    @apply w-full border-collapse text-left text-[13px];
+  }
+  .table th {
+    @apply border-b border-line px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-dim;
+  }
+  .table td {
+    @apply border-b border-line/60 px-3 py-2 align-middle;
+  }
+  .table tr:last-child td {
+    @apply border-b-0;
+  }
+  .badge {
+    @apply inline-flex items-center border border-line px-1.5 py-0.5 text-[11px] uppercase tracking-wider text-sub;
+  }
+  .badge-ok { @apply border-ok/30 text-ok; }
+  .badge-warn { @apply border-amber/40 text-amber; }
+  .badge-error { @apply border-danger/40 text-danger; }
+  .stat-tile {
+    @apply border border-line bg-panel p-4;
+  }
+  .stat-value {
+    @apply font-display text-3xl font-semibold leading-none tracking-wide text-text;
+  }
+  .stat-label {
+    @apply text-[11px] font-medium uppercase tracking-[0.14em] text-dim;
+  }
+  .flash {
+    @apply mb-4 border px-4 py-2 text-[13px];
+  }
+  .flash-notice { @apply border-ok/40 bg-ok/5 text-ok; }
+  .flash-alert { @apply border-danger/40 bg-danger/5 text-danger; }
+  .keybar {
+    @apply fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 backdrop-blur;
+  }
+  .link-quiet {
+    @apply text-sub no-underline hover:text-text;
+  }
+}

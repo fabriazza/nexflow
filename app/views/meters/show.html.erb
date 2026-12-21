@@ -1,0 +1,46 @@
+<% content_for :title, @meter.name %>
+<div class="mb-4">
+  <%= link_to "← #{t("meters.title")}", meters_path, class: "link-quiet text-[12px]" %>
+</div>
+<div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <h1 class="font-display text-3xl font-semibold leading-none tracking-wide"><%= @meter.name %></h1>
+    <p class="mt-1 text-[12px] text-dim">
+      <%= @meter.utility_type.display_name %> · <%= @meter.unit %> · <%= t("meters.modes.#{@meter.reading_mode}") %> · <%= @meter.slug %>
+    </p>
+  </div>
+  <div class="flex gap-2">
+    <%= link_to t("common.edit"), edit_meter_path(@meter), class: "btn" %>
+    <%= link_to t("readings.new"), new_consumption_path, class: "btn btn-primary" %>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <span class="text-[12px] text-dim"><%= @readings_count %> <%= t("meters.readings_count").downcase %></span>
+  </div>
+  <% if @recent_consumptions.any? %>
+    <div class="overflow-x-auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th><%= t("readings.recorded_at") %></th>
+            <th><%= t("readings.value") %></th>
+            <th><%= t("readings.source") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @recent_consumptions.each do |consumption| %>
+            <tr>
+              <td class="text-sub"><%= l(consumption.recorded_at, format: :short) %></td>
+              <td><%= number_with_precision(consumption.value, precision: 2) %> <span class="text-dim"><%= consumption.unit %></span></td>
+              <td><span class="badge"><%= consumption.source %></span></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="px-4 py-6 text-center text-[13px] text-dim"><%= t("readings.no_records") %></p>
+  <% end %>
+</div>

@@ -137,7 +137,7 @@ Replace Ruby `group_by`/in-memory aggregation with SQL.
 
 - [x] **M0 — Dependency/toolchain upgrades**: bundle/Gemfile.lock to latest Rails/Ruby/gems above, `rails app:update` review, `yarn up` deps, `.ruby-version` / `.node-version` / Dockerfile / Kamal updated, existing specs + rubocop + brakeman green.
 - [x] **M1 — OSS + i18n**: LICENSE/README/CONTRIBUTING/CoC/SECURITY/CHANGELOG/templates/CI; `rails-i18n`, locale files EN/IT, user locale + switcher; `.env.example`.
-- [ ] **M2 — Schema**: migrations for users/meters/consumptions/sources/events/tariffs; legacy backfill migration; seeds; models + validations + specs.
+- [x] **M2 — Schema**: migrations for users/meters/consumptions/sources/events/tariffs; legacy backfill migration; seeds; models + validations + specs.
 - [ ] **M3 — Design system + shell**: Tailwind tokens, bundled fonts, shared partials, app shell layout, restyled Devise + dashboard + readings CRUD.
 - [ ] **M4 — Analytics + charts**: `Analytics::UsageSeries`, `Statistics`; uPlot chart controller; dashboard KPIs/chart/filters; replace old stats code.
 - [ ] **M5 — Ingestion**: `ReadingUpserter`, REST + webhook endpoints, token auth, CSV/JSON import UI, Sources UI + events/health, KNXnet/IP poller (knx gem) + recurring job, KNX bridge mapping docs, optional MQTT subscriber; request/service specs.

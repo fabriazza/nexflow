@@ -1,0 +1,14 @@
+<div class="mx-auto max-w-sm py-10">
+  <div class="panel p-6">
+    <h1 class="mb-4 font-display text-2xl font-semibold tracking-wide">Forgot password?</h1>
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "space-y-4" }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+      <div>
+        <%= f.label :email, class: "label mb-1" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", required: true, class: "field" %>
+      </div>
+      <%= f.submit "Send instructions", class: "btn btn-primary w-full" %>
+    <% end %>
+    <div class="mt-5 border-t border-line pt-4"><%= render "devise/shared/links" %></div>
+  </div>
+</div>
