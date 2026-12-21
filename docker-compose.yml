@@ -1,0 +1,72 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nexflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexflow_password}
+      POSTGRES_DB: nexflow_production
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nexflow} -d nexflow_production" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      RAILS_ENV: production
+      DB_HOST: db
+      DB_USERNAME: ${POSTGRES_USER:-nexflow}
+      NEXFLOW_DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-nexflow_password}
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY:?RAILS_MASTER_KEY is required}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:?SECRET_KEY_BASE is required}
+      NEXFLOW_FORCE_SSL: ${NEXFLOW_FORCE_SSL:-false}
+      NEXFLOW_DEFAULT_LOCALE: ${NEXFLOW_DEFAULT_LOCALE:-en}
+      NEXFLOW_DEFAULT_CURRENCY: ${NEXFLOW_DEFAULT_CURRENCY:-EUR}
+    ports:
+      - "${NEXFLOW_PORT:-3000}:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - storage:/rails/storage
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -fsS http://localhost:80/up || exit 1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  worker:
+    build: .
+    command: [ "./bin/jobs" ]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      RAILS_ENV: production
+      DB_HOST: db
+      DB_USERNAME: ${POSTGRES_USER:-nexflow}
+      NEXFLOW_DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-nexflow_password}
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY:?RAILS_MASTER_KEY is required}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:?SECRET_KEY_BASE is required}
+      NEXFLOW_FORCE_SSL: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+      app:
+        condition: service_healthy
+    volumes:
+      - storage:/rails/storage
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  storage:

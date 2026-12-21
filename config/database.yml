@@ -82,7 +82,8 @@ production:
   primary: &primary_production
     <<: *default
     database: nexflow_production
-    username: nexflow
+    host: <%= ENV["DB_HOST"] %>
+    username: <%= ENV.fetch("DB_USERNAME", "nexflow") %>
     password: <%= ENV["NEXFLOW_DATABASE_PASSWORD"] %>
   cache:
     <<: *primary_production
