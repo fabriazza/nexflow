@@ -9,6 +9,17 @@ Rails.application.routes.draw do
 
   root "dashboard#index"
 
+  get "settings", to: "settings#show", as: :settings
+  patch "settings", to: "settings#update"
+  post "settings/rotate_monitor_token", to: "settings#rotate_monitor_token", as: :rotate_monitor_token
+
+  get "monitor/:token", to: "monitors#show", as: :monitor
+  get "monitor/:token/data", to: "monitors#data", as: :monitor_data, defaults: { format: :json }
+  get "monitor/:token/manifest", to: "monitors#manifest", as: :monitor_manifest, defaults: { format: :json }
+
+  get "manifest" => "rails/pwa#manifest", as: :pwa_manifest, defaults: { format: :json }
+  get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker, defaults: { format: :js }
+
   resources :consumptions do
     collection do
       get :monthly_summary

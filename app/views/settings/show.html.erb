@@ -1,0 +1,87 @@
+<% content_for :title, t("settings.title") %>
+
+<div class="mb-5">
+  <h1 class="font-display text-3xl font-semibold leading-none tracking-wide"><%= t("settings.title") %></h1>
+  <p class="mt-1 text-[12px] text-dim"><%= t("settings.subtitle") %></p>
+</div>
+
+<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="font-display text-lg font-semibold tracking-wide"><%= t("settings.account") %></h2>
+    </div>
+    <div class="p-4">
+      <%= form_with model: current_user, url: settings_path, method: :patch, class: "space-y-4" do |f| %>
+        <% if current_user.errors.any? %>
+          <div class="flash flash-alert">
+            <ul class="list-disc pl-5">
+              <% current_user.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+        <div>
+          <%= f.label :full_name, t("settings.full_name"), class: "label mb-1" %>
+          <%= f.text_field :full_name, required: true, class: "field" %>
+        </div>
+        <div>
+          <p class="label mb-1"><%= t("settings.email") %></p>
+          <p class="field text-dim"><%= current_user.email %></p>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <%= f.label :locale, t("settings.language"), class: "label mb-1" %>
+            <%= f.select :locale, I18n.available_locales.map { |l| [ l == :it ? "Italiano" : "English", l.to_s ] }, {}, class: "field" %>
+          </div>
+          <div>
+            <%= f.label :currency, t("settings.currency"), class: "label mb-1" %>
+            <%= f.text_field :currency, maxlength: 3, class: "field uppercase" %>
+          </div>
+        </div>
+        <%= f.submit t("common.save"), class: "btn btn-primary" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="font-display text-lg font-semibold tracking-wide"><%= t("settings.monitor") %></h2>
+    </div>
+    <div class="space-y-4 p-4 text-[12px]">
+      <p class="text-dim"><%= t("settings.monitor_help") %></p>
+
+      <% if flash[:monitor_token].present? %>
+        <div class="border border-amber/50 p-3">
+          <p class="label mb-2 text-amber"><%= t("sources.token_once") %></p>
+          <div class="flex items-start gap-2" data-controller="clipboard">
+            <code class="flex-1 break-all text-[12px] text-amber" data-clipboard-target="source"><%= monitor_url(flash[:monitor_token]) %></code>
+            <button type="button" class="btn btn-sm" data-action="click->clipboard#copy" data-clipboard-target="button"><%= t("common.copy") %></button>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="grid grid-cols-1 gap-2">
+        <div>
+          <p class="label mb-1"><%= t("settings.monitor_hint") %></p>
+          <p><%= current_user.monitor_token_hint.presence || t("common.none") %>…</p>
+        </div>
+        <% if current_user.monitor_token_digest.present? %>
+          <div>
+            <p class="label mb-1"><%= t("settings.monitor_url") %></p>
+            <p class="break-all text-sub"><%= request.base_url %>/monitor/&lt;token&gt;</p>
+          </div>
+        <% end %>
+      </div>
+
+      <%= button_to current_user.monitor_token_digest.present? ? t("settings.rotate_monitor_token") : t("settings.rotate_monitor_token"),
+                    rotate_monitor_token_path, method: :post, class: "btn",
+                    form: { data: { turbo_confirm: current_user.monitor_token_digest.present? ? t("settings.rotate_confirm") : nil } } %>
+
+      <div class="border-t border-line pt-3">
+        <p class="label mb-1"><%= t("settings.install_pwa") %></p>
+        <p class="text-dim">Open the monitor URL in Chrome/Edge/Safari and choose "Install app" or "Add to Home Screen". The monitor runs fullscreen, refreshes every 60 seconds and keeps the screen awake where supported.</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <title>Nexflow Monitor</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#07080a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="robots" content="noindex,nofollow">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="manifest" href="<%= monitor_manifest_path(@token, format: :json) %>">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+  </head>
+
+  <% errors_labels = { live: t("monitors.live"), stale: t("monitors.stale"), offline: t("monitors.offline"), updated: t("monitors.updated"), date: l(Date.current, format: "%Y-%m-%d") } %>
+
+  <body class="min-h-screen bg-bg text-text"
+        data-controller="monitor"
+        data-monitor-url-value="<%= monitor_data_path(@token, format: :json) %>"
+        data-monitor-snapshot-value="<%= @snapshot.to_json %>"
+        data-monitor-locale-value="<%= I18n.locale %>"
+        data-monitor-live-label-value="<%= errors_labels[:live] %>"
+        data-monitor-stale-label-value="<%= errors_labels[:stale] %>"
+        data-monitor-offline-label-value="<%= errors_labels[:offline] %>">
+    <div class="flex min-h-screen flex-col">
+      <header class="flex flex-wrap items-center justify-between gap-4 border-b border-line px-5 py-3">
+        <div class="flex items-center gap-3">
+          <svg class="h-6 w-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="30" height="30" stroke="#1a1f26"/>
+            <path d="M6 20 L11 12 L16 20 L21 10 L26 20" stroke="#4da3ff" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span class="font-display text-xl font-semibold tracking-[0.04em]">Nexflow</span>
+          <span class="hidden text-[11px] uppercase tracking-[0.14em] text-dim sm:inline"><%= t("monitors.title") %></span>
+        </div>
+
+        <div class="flex items-center gap-5 text-[12px]">
+          <span class="text-sub"><%= l(Date.current, format: "%A %d %B") %></span>
+          <span class="font-display text-2xl leading-none tracking-wide text-text" data-monitor-clock>--:--:--</span>
+          <span class="badge badge-ok" data-monitor-status><%= t("monitors.live") %></span>
+        </div>
+      </header>
+
+      <main class="flex-1 px-5 py-4">
+        <%= yield %>
+      </main>
+
+      <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-2 text-[11px] uppercase tracking-[0.12em] text-dim">
+        <span><%= t("monitors.updated") %>: <span data-monitor-updated>—</span></span>
+        <span><%= t("app.footer") %></span>
+      </footer>
+    </div>
+  </body>
+</html>

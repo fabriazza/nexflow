@@ -8,13 +8,26 @@ export default class extends Controller {
 
   connect() {
     this.plot = null
+    this.onUpdate = (event) => this.update(event.detail.payload)
+    this.element.addEventListener("chart:update", this.onUpdate)
     this.render()
   }
 
   disconnect() {
+    this.element.removeEventListener("chart:update", this.onUpdate)
     this.observer?.disconnect()
     this.plot?.destroy()
     this.plot = null
+  }
+
+  update(payload) {
+    if (!payload || !payload.x || !payload.x.length) return
+    this.dataValue = payload
+    if (this.plot) {
+      this.plot.setData([ payload.x, ...(payload.series || []).map((s) => s.data) ])
+    } else {
+      this.render()
+    }
   }
 
   render() {
