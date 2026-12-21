@@ -9,6 +9,7 @@ gem "jbuilder"
 gem "jsbundling-rails", "~> 1.3"
 gem "kamal", "~> 2.13", require: false
 gem "pg", "~> 1.7"
+gem "rails-i18n", "~> 8.1"
 gem "propshaft", "~> 1.3"
 gem "puma", ">= 8.0"
 gem "solid_cable", "~> 4.1"

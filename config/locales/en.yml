@@ -1,31 +1,297 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  app:
+    name: Nexflow
+    tagline: Utility consumption tracker
+    footer: Self-hosted · MIT licensed
+  nav:
+    dashboard: Dashboard
+    readings: Readings
+    meters: Meters
+    sources: Sources
+    tariffs: Tariffs
+    settings: Settings
+    sign_out: Sign out
+    sign_in: Sign in
+    sign_up: Create account
+  common:
+    add: Add
+    save: Save
+    cancel: Cancel
+    edit: Edit
+    delete: Delete
+    view: View
+    back: Back
+    apply: Apply
+    clear: Clear
+    all: All
+    none: None
+    actions: Actions
+    status: Status
+    never: never
+    unknown: Unknown
+    enabled: Enabled
+    disabled: Disabled
+    confirm: Are you sure?
+    copy: Copy
+    copied: Copied
+    close: Close
+    optional: optional
+    today: Today
+    per_day: /day
+  utility_types:
+    electricity: Electricity
+    gas: Gas
+    water: Water
+  time:
+    ranges:
+      d7: 7 days
+      d30: 30 days
+      d90: 90 days
+      m12: 12 months
+      m24: 24 months
+      custom: Custom
+    formats:
+      short: "%Y-%m-%d %H:%M"
+      date: "%Y-%m-%d"
+  dashboard:
+    title: Dashboard
+    subtitle: Consumption, cost and forecast
+    no_data: No readings in this period. Add a reading or connect a source.
+    add_reading: Add reading
+    total: Total
+    avg_daily: Avg / day
+    peak: Peak
+    cost: Cost
+    vs_prev: vs previous period
+    forecast: Forecast
+    forecast_daily: Next 7 days
+    forecast_30d: Next 30 days
+    forecast_monthly: Monthly forecast
+    next_periods: next periods
+    confidence:
+      low: low
+      medium: medium
+      high: high
+    confidence_note:
+      low: Not enough history — forecast is indicative.
+      medium: Based on available history.
+      high: Based on long history.
+    recent_readings: Recent readings
+    chart_usage: Usage
+    chart_forecast: Forecast
+  readings:
+    title: Readings
+    subtitle: Raw readings from manual entry and sources
+    new: Add reading
+    edit: Edit reading
+    meter: Meter
+    value: Value
+    recorded_at: Recorded at
+    source: Source
+    reading_date: Reading date
+    no_records: No readings yet.
+    created: Reading saved.
+    updated: Reading updated.
+    deleted: Reading deleted.
+    import: Import CSV / JSON
+    export: Export
+    filters:
+      title: Filter
+      meter: Meter
+      utility_type: Utility
+      from: From
+      to: To
+  meters:
+    title: Meters
+    subtitle: Utilities tracked on this site
+    new: Add meter
+    edit: Edit meter
+    name: Name
+    slug: Slug
+    utility_type: Utility
+    unit: Unit
+    reading_mode: Reading mode
+    modes:
+      cumulative: Cumulative meter index
+      interval: Interval usage
+    active: Active
+    inactive: Inactive
+    last_recorded_at: Last reading
+    last_value: Last value
+    readings_count: Readings
+    no_records: No meters yet. Create one to start tracking a utility.
+    created: Meter created.
+    updated: Meter updated.
+    deleted: Meter deleted.
+    delete_confirm: Delete this meter and all its readings?
+  sources:
+    title: Sources
+    subtitle: Ingestion endpoints and gateways
+    new: Add source
+    edit: Edit source
+    name: Name
+    kind: Kind
+    kinds:
+      rest: REST API
+      webhook: Webhook
+      csv: CSV import
+      json: JSON import
+      knxnet_ip: KNXnet/IP gateway
+      knx_bridge: KNX bridge
+      mqtt: MQTT (optional)
+    token: Token
+    token_hint: Token prefix
+    token_once: Copy the token now — it will not be shown again.
+    rotate_token: Regenerate token
+    enabled: Enabled
+    last_seen: Last seen
+    last_error: Last error
+    events: Events
+    no_records: No sources configured yet.
+    created: Source created.
+    updated: Source updated.
+    deleted: Source deleted.
+    rest_curl: Example request
+    config: Configuration
+    config_help:
+      webhook_paths: JSON dot paths for value, timestamp and meter (e.g. readings.0.value).
+      knx: Gateway host/port and group addresses mapped to meter slugs with DPT.
+      mqtt: Broker URL, topic and JSON dot paths.
+    event_status:
+      ok: ok
+      error: error
+      partial: partial
+  tariffs:
+    title: Tariffs
+    subtitle: Prices used for cost calculation
+    new: Add tariff
+    edit: Edit tariff
+    name: Name
+    utility_type: Utility
+    currency: Currency
+    price_per_unit: Price per unit
+    fixed_charge_monthly: Fixed monthly charge
+    effective_from: Effective from
+    effective_to: Effective to
+    tiers: Tier brackets
+    tiers_help: 'Optional JSON array of { "up_to": quantity, "price": unit price }.'
+    no_records: No tariffs yet. Add one to calculate costs.
+    created: Tariff created.
+    updated: Tariff updated.
+    deleted: Tariff deleted.
+    open_ended: open
+  settings:
+    title: Settings
+    subtitle: Account and display preferences
+    account: Account
+    full_name: Full name
+    email: Email
+    language: Language
+    currency: Currency
+    monitor: Home monitor
+    monitor_help: Read-only fullscreen view with a private token URL. Keep it secret and rotate it if it leaks.
+    monitor_url: Monitor URL
+    monitor_hint: Token prefix
+    rotate_monitor_token: Rotate monitor token
+    rotate_confirm: Rotate monitor token? The current monitor URL will stop working.
+    install_pwa: Install as app (fullscreen)
+    saved: Settings saved.
+    monitor_rotated: Monitor token rotated.
+  monitors:
+    title: Monitor
+    sync: Sync
+    live: Live
+    stale: Stale
+    offline: Offline
+    updated: Updated
+    now: Now
+    this_month: This month
+    this_period: Current period
+    forecast_daily: Next 7 days
+    forecast_monthly: Next months
+    cost_month: Cost this month
+    no_data: Waiting for readings
+    language: Language
+  imports:
+    title: Import readings
+    subtitle: CSV or JSON backfill
+    file: File
+    format: Format
+    csv_format: "CSV columns: meter, recorded_at (or date), value. Optional header row."
+    json_format: "JSON: array of { \"meter\": \"slug\", \"at\": \"ISO8601\", \"value\": 12.5 }."
+    preview: Preview
+    confirm: Import
+    dry_run: Preview only
+    rows: Rows
+    valid: Valid
+    errors: Errors
+    accepted: Imported
+    duplicates: Duplicates
+    row_errors: Problem rows
+    no_file: Choose a file first.
+  errors:
+    format:
+      body: "%{message}"
+    messages:
+      blank: cannot be blank
+      taken: has already been taken
+      invalid: is invalid
+      not_a_number: is not a number
+      greater_than: must be greater than %{count}
+      greater_than_or_equal_to: must be greater than or equal to %{count}
+      less_than_or_equal_to: must be less than or equal to %{count}
+  activerecord:
+    models:
+      consumption: Reading
+      meter: Meter
+      utility_type: Utility
+      ingestion_source: Source
+      ingestion_event: Ingestion event
+      tariff: Tariff
+      user: User
+    attributes:
+      consumption:
+        meter: Meter
+        meter_id: Meter
+        value: Value
+        recorded_at: Recorded at
+        reading_date: Reading date
+        source: Source
+      meter:
+        name: Name
+        slug: Slug
+        utility_type: Utility
+        utility_type_id: Utility
+        reading_mode: Reading mode
+        unit: Unit
+        active: Active
+      ingestion_source:
+        name: Name
+        kind: Kind
+        enabled: Enabled
+        config: Configuration
+      tariff:
+        name: Name
+        utility_type: Utility
+        utility_type_id: Utility
+        currency: Currency
+        price_per_unit: Price per unit
+        fixed_charge_monthly: Fixed monthly charge
+        effective_from: Effective from
+        effective_to: Effective to
+        tier_brackets: Tier brackets
+      user:
+        full_name: Full name
+        email: Email
+        password: Password
+        password_confirmation: Confirm password
+        remember_me: Remember me
+  activemodel:
+    attributes:
+      import_form:
+        file: File
+        format: Format
+        dry_run: Preview only
+  date:
+    formats:
+      short: "%Y-%m-%d"

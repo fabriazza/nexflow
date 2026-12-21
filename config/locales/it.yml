@@ -1,0 +1,297 @@
+it:
+  app:
+    name: Nexflow
+    tagline: Monitor consumi di utenze
+    footer: Self-hosted · licenza MIT
+  nav:
+    dashboard: Dashboard
+    readings: Letture
+    meters: Contatori
+    sources: Sorgenti
+    tariffs: Tariffe
+    settings: Impostazioni
+    sign_out: Esci
+    sign_in: Accedi
+    sign_up: Crea account
+  common:
+    add: Aggiungi
+    save: Salva
+    cancel: Annulla
+    edit: Modifica
+    delete: Elimina
+    view: Apri
+    back: Indietro
+    apply: Applica
+    clear: Pulisci
+    all: Tutti
+    none: Nessuno
+    actions: Azioni
+    status: Stato
+    never: mai
+    unknown: Sconosciuto
+    enabled: Attiva
+    disabled: Disattivata
+    confirm: Confermi?
+    copy: Copia
+    copied: Copiato
+    close: Chiudi
+    optional: opzionale
+    today: Oggi
+    per_day: /giorno
+  utility_types:
+    electricity: Elettricità
+    gas: Gas
+    water: Acqua
+  time:
+    ranges:
+      d7: 7 giorni
+      d30: 30 giorni
+      d90: 90 giorni
+      m12: 12 mesi
+      m24: 24 mesi
+      custom: Personalizzato
+    formats:
+      short: "%Y-%m-%d %H:%M"
+      date: "%Y-%m-%d"
+  dashboard:
+    title: Dashboard
+    subtitle: Consumi, costi e previsioni
+    no_data: Nessuna lettura in questo periodo. Aggiungi una lettura o collega una sorgente.
+    add_reading: Aggiungi lettura
+    total: Totale
+    avg_daily: Media / giorno
+    peak: Picco
+    cost: Costo
+    vs_prev: vs periodo precedente
+    forecast: Previsione
+    forecast_daily: Prossimi 7 giorni
+    forecast_30d: Prossimi 30 giorni
+    forecast_monthly: Previsione mensile
+    next_periods: prossimi periodi
+    confidence:
+      low: bassa
+      medium: media
+      high: alta
+    confidence_note:
+      low: Storico insufficiente — la previsione è indicativa.
+      medium: Basata sullo storico disponibile.
+      high: Basata su uno storico lungo.
+    recent_readings: Letture recenti
+    chart_usage: Consumo
+    chart_forecast: Previsione
+  readings:
+    title: Letture
+    subtitle: Letture grezze da inserimento manuale e sorgenti
+    new: Aggiungi lettura
+    edit: Modifica lettura
+    meter: Contatore
+    value: Valore
+    recorded_at: Rilevata il
+    source: Sorgente
+    reading_date: Data lettura
+    no_records: Nessuna lettura presente.
+    created: Lettura salvata.
+    updated: Lettura aggiornata.
+    deleted: Lettura eliminata.
+    import: Importa CSV / JSON
+    export: Esporta
+    filters:
+      title: Filtri
+      meter: Contatore
+      utility_type: Utenza
+      from: Da
+      to: A
+  meters:
+    title: Contatori
+    subtitle: Utenze monitorate in questo sito
+    new: Aggiungi contatore
+    edit: Modifica contatore
+    name: Nome
+    slug: Slug
+    utility_type: Utenza
+    unit: Unità
+    reading_mode: Modalità lettura
+    modes:
+      cumulative: Indice contatore cumulativo
+      interval: Consumo intervallo
+    active: Attivo
+    inactive: Inattivo
+    last_recorded_at: Ultima lettura
+    last_value: Ultimo valore
+    readings_count: Letture
+    no_records: Nessun contatore. Creane uno per iniziare a monitorare un'utenza.
+    created: Contatore creato.
+    updated: Contatore aggiornato.
+    deleted: Contatore eliminato.
+    delete_confirm: Eliminare questo contatore e tutte le sue letture?
+  sources:
+    title: Sorgenti
+    subtitle: Endpoint di ingestione e gateway
+    new: Aggiungi sorgente
+    edit: Modifica sorgente
+    name: Nome
+    kind: Tipo
+    kinds:
+      rest: API REST
+      webhook: Webhook
+      csv: Import CSV
+      json: Import JSON
+      knxnet_ip: Gateway KNXnet/IP
+      knx_bridge: Bridge KNX
+      mqtt: MQTT (opzionale)
+    token: Token
+    token_hint: Prefisso token
+    token_once: Copia il token ora — non verrà mostrato di nuovo.
+    rotate_token: Rigenera token
+    enabled: Attiva
+    last_seen: Ultimo contatto
+    last_error: Ultimo errore
+    events: Eventi
+    no_records: Nessuna sorgente configurata.
+    created: Sorgente creata.
+    updated: Sorgente aggiornata.
+    deleted: Sorgente eliminata.
+    rest_curl: Richiesta di esempio
+    config: Configurazione
+    config_help:
+      webhook_paths: Percorsi JSON puntati per valore, timestamp e contatore (es. readings.0.value).
+      knx: Host/porta gateway e indirizzi di gruppo mappati su slug contatore con DPT.
+      mqtt: URL broker, topic e percorsi JSON puntati.
+    event_status:
+      ok: ok
+      error: errore
+      partial: parziale
+  tariffs:
+    title: Tariffe
+    subtitle: Prezzi usati per il calcolo dei costi
+    new: Aggiungi tariffa
+    edit: Modifica tariffa
+    name: Nome
+    utility_type: Utenza
+    currency: Valuta
+    price_per_unit: Prezzo per unità
+    fixed_charge_monthly: Quota fissa mensile
+    effective_from: Valida dal
+    effective_to: Valida al
+    tiers: Scaglioni
+    tiers_help: 'Facoltativo, array JSON di { "up_to": quantità, "price": prezzo unitario }.'
+    no_records: Nessuna tariffa. Aggiungine una per calcolare i costi.
+    created: Tariffa creata.
+    updated: Tariffa aggiornata.
+    deleted: Tariffa eliminata.
+    open_ended: aperta
+  settings:
+    title: Impostazioni
+    subtitle: Account e preferenze di visualizzazione
+    account: Account
+    full_name: Nome completo
+    email: Email
+    language: Lingua
+    currency: Valuta
+    monitor: Monitor domestico
+    monitor_help: Vista a schermo intero in sola lettura con URL token privato. Tienilo segreto e ruotalo se trapela.
+    monitor_url: URL monitor
+    monitor_hint: Prefisso token
+    rotate_monitor_token: Ruota token monitor
+    rotate_confirm: Ruotare il token monitor? L'URL attuale smetterà di funzionare.
+    install_pwa: Installa come app (schermo intero)
+    saved: Impostazioni salvate.
+    monitor_rotated: Token monitor ruotato.
+  monitors:
+    title: Monitor
+    sync: Sync
+    live: Live
+    stale: Fermo
+    offline: Offline
+    updated: Aggiornato
+    now: Ora
+    this_month: Questo mese
+    this_period: Periodo corrente
+    forecast_daily: Prossimi 7 giorni
+    forecast_monthly: Prossimi mesi
+    cost_month: Costo questo mese
+    no_data: In attesa di letture
+    language: Lingua
+  imports:
+    title: Importa letture
+    subtitle: Caricamento storico CSV o JSON
+    file: File
+    format: Formato
+    csv_format: "Colonne CSV: meter, recorded_at (o date), value. Intestazione facoltativa."
+    json_format: "JSON: array di { \"meter\": \"slug\", \"at\": \"ISO8601\", \"value\": 12.5 }."
+    preview: Anteprima
+    confirm: Importa
+    dry_run: Solo anteprima
+    rows: Righe
+    valid: Valide
+    errors: Errori
+    accepted: Importate
+    duplicates: Duplicate
+    row_errors: Righe con errori
+    no_file: Scegli prima un file.
+  errors:
+    format:
+      body: "%{message}"
+    messages:
+      blank: non può essere vuoto
+      taken: è già in uso
+      invalid: non è valido
+      not_a_number: non è un numero
+      greater_than: deve essere maggiore di %{count}
+      greater_than_or_equal_to: deve essere maggiore o uguale a %{count}
+      less_than_or_equal_to: deve essere minore o uguale a %{count}
+  activerecord:
+    models:
+      consumption: Lettura
+      meter: Contatore
+      utility_type: Utenza
+      ingestion_source: Sorgente
+      ingestion_event: Evento di ingestione
+      tariff: Tariffa
+      user: Utente
+    attributes:
+      consumption:
+        meter: Contatore
+        meter_id: Contatore
+        value: Valore
+        recorded_at: Rilevata il
+        reading_date: Data lettura
+        source: Sorgente
+      meter:
+        name: Nome
+        slug: Slug
+        utility_type: Utenza
+        utility_type_id: Utenza
+        reading_mode: Modalità lettura
+        unit: Unità
+        active: Attivo
+      ingestion_source:
+        name: Nome
+        kind: Tipo
+        enabled: Attiva
+        config: Configurazione
+      tariff:
+        name: Nome
+        utility_type: Utenza
+        utility_type_id: Utenza
+        currency: Valuta
+        price_per_unit: Prezzo per unità
+        fixed_charge_monthly: Quota fissa mensile
+        effective_from: Valida dal
+        effective_to: Valida al
+        tier_brackets: Scaglioni
+      user:
+        full_name: Nome completo
+        email: Email
+        password: Password
+        password_confirmation: Conferma password
+        remember_me: Ricordami
+  activemodel:
+    attributes:
+      import_form:
+        file: File
+        format: Formato
+        dry_run: Solo anteprima
+  date:
+    formats:
+      short: "%Y-%m-%d"
