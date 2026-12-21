@@ -16,10 +16,13 @@ RSpec.describe Tariff, type: :model do
   it "validates tier brackets" do
     tariff = build(:tariff, user: user, utility_type: utility, effective_from: Date.new(2025, 1, 1),
                             tier_brackets: [ { "up_to" => 100, "price" => 0.2 }, { "up_to" => nil, "price" => 0.3 } ])
+    expect(tariff).to be_valid
+
+    tariff.tier_brackets = [ { "up_to" => 100 } ]
     expect(tariff).not_to be_valid
 
-    tariff.tier_brackets = [ { "up_to" => 100, "price" => 0.2 } ]
-    expect(tariff).to be_valid
+    tariff.tier_brackets = [ { "up_to" => -1, "price" => 0.2 } ]
+    expect(tariff).not_to be_valid
   end
 
   it "rejects effective_to before effective_from" do

@@ -55,7 +55,7 @@
             </span>
           <% end %>
         </div>
-        <div class="mt-3 grid grid-cols-2 gap-2 border-t border-line pt-2 text-[12px]">
+        <div class="mt-3 grid grid-cols-3 gap-2 border-t border-line pt-2 text-[12px]">
           <div>
             <p class="stat-label"><%= t("dashboard.avg_daily") %></p>
             <p class="text-sub"><%= number_with_precision(stat[:average_daily], precision: 2) %> <%= stat[:unit] %></p>
@@ -63,6 +63,15 @@
           <div>
             <p class="stat-label"><%= t("dashboard.peak") %></p>
             <p class="text-sub"><%= number_with_precision(stat[:peak], precision: 2) %> <%= stat[:unit] %></p>
+          </div>
+          <div>
+            <p class="stat-label"><%= t("dashboard.cost") %></p>
+            <% cost = @costs[stat[:utility_type].id] %>
+            <% if cost && cost[:has_tariff] %>
+              <p class="text-sub"><%= number_to_currency(cost[:total], unit: cost[:currency], format: "%n %u") %></p>
+            <% else %>
+              <p class="text-dim">—</p>
+            <% end %>
           </div>
         </div>
       </div>
@@ -78,6 +87,45 @@
         </div>
         <div class="px-2 py-2">
           <div data-controller="chart" data-chart-data-value="<%= chart[:payload].to_json %>" class="min-h-[220px] w-full"></div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mb-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
+    <% @forecasts.each do |forecast| %>
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="font-display text-lg font-semibold tracking-wide"><%= t("dashboard.forecast") %> · <span class="<%= utility_accent(forecast[:utility_type]) %>"><%= forecast[:utility_type].display_name %></span></h2>
+          <span class="badge"><%= t("dashboard.confidence.#{forecast[:daily].confidence}") %></span>
+        </div>
+        <div class="space-y-3 p-4 text-[12px]">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <p class="stat-label"><%= t("dashboard.forecast_daily") %></p>
+              <p class="mt-1 text-lg text-text"><%= number_with_precision(forecast[:daily_7_total], precision: 2) %> <span class="text-[11px] text-dim"><%= forecast[:unit] %></span></p>
+            </div>
+            <div>
+              <p class="stat-label"><%= t("dashboard.forecast_30d") %></p>
+              <p class="mt-1 text-lg text-text"><%= number_with_precision(forecast[:daily_30_total], precision: 2) %> <span class="text-[11px] text-dim"><%= forecast[:unit] %></span></p>
+            </div>
+          </div>
+          <div>
+            <p class="stat-label mb-1"><%= t("dashboard.forecast_monthly") %> · <%= t("dashboard.next_periods") %></p>
+            <% if forecast[:monthly].points.any? %>
+              <div class="grid grid-cols-3 gap-1 sm:grid-cols-6">
+                <% forecast[:monthly].points.first(6).each do |point| %>
+                  <div class="border border-line px-2 py-1">
+                    <p class="text-[10px] uppercase tracking-wider text-dim"><%= l(point[:date], format: "%b %y") %></p>
+                    <p class="text-sub"><%= number_with_precision(point[:value], precision: 1) %></p>
+                  </div>
+                <% end %>
+              </div>
+            <% else %>
+              <p class="text-dim">—</p>
+            <% end %>
+          </div>
+          <p class="text-[11px] text-dim"><%= t("dashboard.confidence_note.#{forecast[:daily].confidence}") %></p>
         </div>
       </div>
     <% end %>

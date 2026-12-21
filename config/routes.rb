@@ -17,6 +17,8 @@ Rails.application.routes.draw do
 
   resources :meters
 
+  resources :tariffs
+
   resources :ingestion_sources do
     member do
       post :rotate_token

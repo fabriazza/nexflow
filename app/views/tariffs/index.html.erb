@@ -1,0 +1,52 @@
+<% content_for :title, t("tariffs.title") %>
+<div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <h1 class="font-display text-3xl font-semibold leading-none tracking-wide"><%= t("tariffs.title") %></h1>
+    <p class="mt-1 text-[12px] text-dim"><%= t("tariffs.subtitle") %></p>
+  </div>
+  <%= link_to t("tariffs.new"), new_tariff_path, class: "btn btn-primary" %>
+</div>
+
+<div class="panel">
+  <% if @tariffs.any? %>
+    <div class="overflow-x-auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th><%= t("tariffs.name") %></th>
+            <th><%= t("tariffs.utility_type") %></th>
+            <th><%= t("tariffs.price_per_unit") %></th>
+            <th><%= t("tariffs.fixed_charge_monthly") %></th>
+            <th><%= t("tariffs.effective_from") %></th>
+            <th><%= t("tariffs.effective_to") %></th>
+            <th class="text-right"><%= t("common.actions") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @tariffs.each do |tariff| %>
+            <tr>
+              <td class="text-text"><%= tariff.name %></td>
+              <td class="<%= utility_accent(tariff.utility_type) %>"><%= tariff.utility_type.display_name %></td>
+              <td><%= number_with_precision(tariff.price_per_unit, precision: 4) %> <span class="text-dim"><%= tariff.currency %>/<%= tariff.utility_type.unit %></span></td>
+              <td><%= number_with_precision(tariff.fixed_charge_monthly, precision: 2) %> <span class="text-dim"><%= tariff.currency %></span></td>
+              <td class="text-sub"><%= l(tariff.effective_from, format: :short) %></td>
+              <td class="text-sub"><%= tariff.effective_to ? l(tariff.effective_to, format: :short) : t("tariffs.open_ended") %></td>
+              <td class="text-right">
+                <div class="inline-flex items-center gap-2">
+                  <%= link_to t("common.edit"), edit_tariff_path(tariff), class: "link-quiet text-[12px]" %>
+                  <%= link_to t("common.delete"), tariff_path(tariff), data: { turbo_method: :delete, turbo_confirm: t("common.confirm") }, class: "text-danger text-[12px] no-underline hover:underline" %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="p-6">
+      <%= render "shared/empty", message: t("tariffs.no_records") do %>
+        <%= link_to t("tariffs.new"), new_tariff_path, class: "btn btn-primary" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

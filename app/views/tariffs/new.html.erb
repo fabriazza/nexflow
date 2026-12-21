@@ -1,0 +1,7 @@
+<% content_for :title, t("tariffs.new") %>
+<div class="mx-auto max-w-2xl">
+  <h1 class="mb-4 font-display text-3xl font-semibold leading-none tracking-wide"><%= t("tariffs.new") %></h1>
+  <div class="panel p-5">
+    <%= render "form", tariff: @tariff %>
+  </div>
+</div>

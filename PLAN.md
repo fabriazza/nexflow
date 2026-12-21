@@ -140,7 +140,7 @@ Replace Ruby `group_by`/in-memory aggregation with SQL.
 - [x] **M2 — Schema**: migrations for users/meters/consumptions/sources/events/tariffs; legacy backfill migration; seeds; models + validations + specs.
 - [x] **M3 — Design system + shell**: Tailwind tokens, bundled fonts, shared partials, app shell layout, restyled Devise + dashboard + readings CRUD.
 - [x] **M4 — Analytics + charts**: `Analytics::UsageSeries`, `Statistics`; uPlot chart controller; dashboard KPIs/chart/filters; replace old stats code.
-- [ ] **M5 — Ingestion**: `ReadingUpserter`, REST + webhook endpoints, token auth, CSV/JSON import UI, Sources UI + events/health, KNXnet/IP poller (knx gem) + recurring job, KNX bridge mapping docs, optional MQTT subscriber; request/service specs.
+- [x] **M5 — Ingestion**: `ReadingUpserter`, REST + webhook endpoints, token auth, CSV/JSON import UI, Sources UI + events/health, KNXnet/IP poller (knx gem) + recurring job, KNX bridge mapping docs, optional MQTT subscriber; request/service specs.
 - [ ] **M6 — Costs + forecast**: Tariffs CRUD, `Analytics::Costs`, `Forecast::Projection` (daily + monthly seasonal), dashboard forecast panels + cost tiles; specs with deterministic series.
 - [ ] **M7 — Monitor**: token management in Settings, `MonitorsController` HTML + JSON, monitor layout, poll/kiosk controllers, PWA manifest/service worker, Wake Lock, docs for kiosk devices; request specs for token access/rotation.
 - [ ] **M8 — Deploy + polish**: `docker-compose.yml`, entrypoint/db:prepare, Kamal notes, Docker build check, README screenshots, RuboCop/Brakeman clean, full test pass.

@@ -30,10 +30,12 @@ class Tariff < ApplicationRecord
     return if tier_brackets.blank?
 
     valid = tier_brackets.is_a?(Array) && tier_brackets.all? do |tier|
-      tier.is_a?(Hash) && tier.key?("up_to") && tier.key?("price") &&
-        BigDecimal(tier["up_to"].to_s) >= 0 && BigDecimal(tier["price"].to_s) >= 0
-    rescue ArgumentError, TypeError
-      false
+      next false unless tier.is_a?(Hash) && tier.key?("price")
+
+      up_to = tier["up_to"]
+      up_to_ok = up_to.nil? || (BigDecimal(up_to.to_s) >= 0 rescue false)
+      price_ok = (BigDecimal(tier["price"].to_s) >= 0 rescue false)
+      up_to_ok && price_ok
     end
 
     errors.add(:tier_brackets, :invalid) unless valid
