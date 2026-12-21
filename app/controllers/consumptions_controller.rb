@@ -14,7 +14,6 @@ class ConsumptionsController < ApplicationController
     @consumptions = scope.order(recorded_at: :desc, created_at: :desc)
                         .offset((@page - 1) * PER_PAGE)
                         .limit(PER_PAGE)
-    @statistics = Consumption.calculate_statistics_with_date_range(scope, params[:start_date], params[:end_date])
   end
 
   def show
