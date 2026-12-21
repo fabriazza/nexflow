@@ -1,0 +1,43 @@
+<%= form_with(model: source, class: "space-y-4") do |form| %>
+  <% if source.errors.any? %>
+    <div class="flash flash-alert" role="alert">
+      <p class="mb-1 font-medium"><%= pluralize(source.errors.count, "error") %></p>
+      <ul class="list-disc space-y-0.5 pl-5">
+        <% source.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div>
+      <%= form.label :name, t("sources.name"), class: "label mb-1" %>
+      <%= form.text_field :name, required: true, class: "field" %>
+    </div>
+    <div>
+      <%= form.label :kind, t("sources.kind"), class: "label mb-1" %>
+      <%= form.select :kind, IngestionSource::KINDS.map { |kind| [ t("sources.kinds.#{kind}"), kind ] }, {}, class: "field" %>
+    </div>
+  </div>
+
+  <div>
+    <%= form.label :config_json, t("sources.config"), class: "label mb-1" %>
+    <%= form.text_area :config_json, value: (params.dig(:ingestion_source, :config_json) || (source.config.present? ? JSON.pretty_generate(source.config) : "")), rows: 10, class: "field font-mono text-[12px]", placeholder: '{"value_path":"value","at_path":"at","meter_path":"meter"}' %>
+    <div class="mt-2 space-y-1 text-[11px] leading-relaxed text-dim">
+      <p><strong>webhook / knx_bridge / mqtt</strong>: <code>value_path</code>, <code>at_path</code>, <code>meter_path</code> (dot paths), optional <code>array_path</code>, <code>timestamp_path</code>, <code>address_path</code> + <code>address_map</code>.</p>
+      <p><strong>knxnet_ip</strong>: <code>{"host":"192.168.1.10","port":3671,"poll_interval_seconds":60,"group_addresses":[{"address":"1/2/3","meter":"electricity","dpt":"9.001"}]}</code></p>
+      <p><strong>mqtt</strong>: <code>{"broker_url":"mqtt://localhost:1883","topic":"nexflow/+/value","meter_path":"meter","value_path":"value","at_path":"at"}</code></p>
+    </div>
+  </div>
+
+  <label class="flex items-center gap-2 text-[12px] text-sub">
+    <%= form.check_box :enabled, class: "h-3.5 w-3.5 accent-[#4da3ff]" %>
+    <%= t("sources.enabled") %>
+  </label>
+
+  <div class="flex flex-wrap items-center gap-2 pt-2">
+    <%= form.submit class: "btn btn-primary" %>
+    <%= link_to t("common.cancel"), ingestion_sources_path, class: "btn" %>
+  </div>
+<% end %>

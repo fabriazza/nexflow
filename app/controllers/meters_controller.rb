@@ -23,7 +23,7 @@ class MetersController < ApplicationController
       redirect_to meters_path, notice: t("meters.created")
     else
       @utility_types = UtilityType.order(:name)
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -36,7 +36,7 @@ class MetersController < ApplicationController
       redirect_to meters_path, notice: t("meters.updated")
     else
       @utility_types = UtilityType.order(:name)
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 

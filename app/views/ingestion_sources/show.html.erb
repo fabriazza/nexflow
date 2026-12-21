@@ -1,0 +1,109 @@
+<% content_for :title, @source.name %>
+<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+  <%= link_to "← #{t('sources.title')}", ingestion_sources_path, class: "link-quiet text-[12px]" %>
+  <div class="flex items-center gap-2">
+    <%= link_to t("common.edit"), edit_ingestion_source_path(@source), class: "btn btn-sm" %>
+    <%= link_to t("common.delete"), ingestion_source_path(@source), data: { turbo_method: :delete, turbo_confirm: t("common.confirm") }, class: "btn btn-sm btn-danger" %>
+  </div>
+</div>
+
+<div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <h1 class="font-display text-3xl font-semibold leading-none tracking-wide"><%= @source.name %></h1>
+    <p class="mt-1 flex flex-wrap items-center gap-2 text-[12px] text-dim">
+      <span class="badge"><%= t("sources.kinds.#{@source.kind}") %></span>
+      <span class="badge <%= @source.enabled? ? "badge-ok" : "" %>"><%= @source.enabled? ? t("common.enabled") : t("common.disabled") %></span>
+      <span><%= t("sources.last_seen") %>: <%= @source.last_seen_at ? l(@source.last_seen_at, format: :short) : t("common.never") %></span>
+    </p>
+  </div>
+  <% if @source.token_possible? %>
+    <%= button_to t("sources.rotate_token"), rotate_token_ingestion_source_path(@source), method: :post, class: "btn btn-sm" %>
+  <% end %>
+</div>
+
+<% if @source.last_error.present? %>
+  <div class="flash flash-alert"><%= t("sources.last_error") %>: <%= @source.last_error %></div>
+<% end %>
+
+<% if flash[:source_token].present? %>
+  <div class="panel mb-4 border-amber/50 p-4">
+    <p class="label mb-2 text-amber"><%= t("sources.token_once") %></p>
+    <code class="block break-all text-[13px] text-amber" data-testid="source-token"><%= flash[:source_token] %></code>
+    <p class="mt-2 text-[12px] text-dim"><%= t("sources.token_hint") %>: <%= @source.token_hint %></p>
+  </div>
+<% end %>
+
+<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="font-display text-lg font-semibold tracking-wide"><%= t("sources.config") %></h2>
+    </div>
+    <div class="p-4">
+      <% if @source.config.present? %>
+        <pre class="overflow-x-auto text-[12px] text-sub"><%= JSON.pretty_generate(@source.config) %></pre>
+      <% else %>
+        <p class="text-[12px] text-dim">—</p>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="font-display text-lg font-semibold tracking-wide"><%= t("sources.rest_curl") %></h2>
+    </div>
+    <div class="space-y-3 p-4 text-[12px]">
+      <div>
+        <p class="label mb-1">Endpoint</p>
+        <code class="block break-all text-sub"><%= request.base_url + api_v1_readings_path %></code>
+      </div>
+      <% if @source.token_possible? %>
+        <div>
+          <p class="label mb-1">Webhook URL</p>
+          <code class="block break-all text-sub"><%= "#{request.base_url}/api/v1/ingest/:token" %></code>
+          <p class="mt-1 text-dim">Replace <code>:token</code> with the full token. <%= t("sources.token_hint") %>: <%= @source.token_hint || "—" %></p>
+        </div>
+      <% end %>
+      <div>
+        <p class="label mb-1"><%= t("sources.rest_curl") %></p>
+        <pre class="overflow-x-auto whitespace-pre-wrap text-sub">curl -X POST <%= request.base_url %>/api/v1/readings \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"readings":[{"meter":"electricity","at":"2025-01-15T10:00:00Z","value":12.5}]}'</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel mt-4">
+  <div class="panel-head">
+    <h2 class="font-display text-lg font-semibold tracking-wide"><%= t("sources.events") %></h2>
+  </div>
+  <% if @events.any? %>
+    <div class="overflow-x-auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th><%= t("readings.recorded_at") %></th>
+            <th><%= t("common.status") %></th>
+            <th><%= t("imports.accepted") %></th>
+            <th><%= t("imports.duplicates") %></th>
+            <th><%= t("sources.last_error") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @events.each do |event| %>
+            <tr>
+              <td class="text-sub"><%= l(event.created_at, format: :short) %></td>
+              <td><span class="badge <%= event.status == "ok" ? "badge-ok" : event.status == "partial" ? "badge-warn" : "badge-error" %>"><%= t("sources.event_status.#{event.status}") %></span></td>
+              <td><%= event.readings_count %></td>
+              <td><%= event.duplicates_count %></td>
+              <td class="text-danger"><%= event.error.presence || "—" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="px-4 py-6 text-center text-[13px] text-dim"><%= t("common.none") %></p>
+  <% end %>
+</div>

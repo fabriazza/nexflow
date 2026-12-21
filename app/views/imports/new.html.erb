@@ -1,0 +1,21 @@
+<% content_for :title, t("imports.title") %>
+<div class="mx-auto max-w-xl">
+  <div class="mb-4"><%= link_to "← #{t('readings.title')}", consumptions_path, class: "link-quiet text-[12px]" %></div>
+  <h1 class="mb-1 font-display text-3xl font-semibold leading-none tracking-wide"><%= t("imports.title") %></h1>
+  <p class="mb-4 text-[12px] text-dim"><%= t("imports.subtitle") %></p>
+  <div class="panel p-5">
+    <%= form_with url: imports_path, method: :post, multipart: true, class: "space-y-4" do |f| %>
+      <div>
+        <%= f.label :format, t("imports.format"), class: "label mb-1" %>
+        <%= f.select :import_format, [ [ "CSV", "csv" ], [ "JSON", "json" ] ], {}, class: "field" %>
+      </div>
+      <div>
+        <%= f.label :file, t("imports.file"), class: "label mb-1" %>
+        <%= f.file_field :file, required: true, class: "field" %>
+        <p class="mt-2 text-[11px] text-dim"><%= t("imports.csv_format") %></p>
+        <p class="text-[11px] text-dim"><%= t("imports.json_format") %></p>
+      </div>
+      <%= f.submit t("imports.preview"), class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</div>

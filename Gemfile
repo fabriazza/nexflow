@@ -4,12 +4,14 @@ gem "rails", "~> 8.1.4"
 
 gem "bootsnap", require: false
 gem "cssbundling-rails", "~> 1.4"
+gem "csv", "~> 3.3"
 gem "devise", "~> 5.0"
 gem "jbuilder"
 gem "jsbundling-rails", "~> 1.3"
 gem "kamal", "~> 2.13", require: false
 gem "pg", "~> 1.7"
 gem "rails-i18n", "~> 8.1"
+gem "mqtt", "~> 0.7", require: false
 gem "propshaft", "~> 1.3"
 gem "puma", ">= 8.0"
 gem "solid_cable", "~> 4.1"

@@ -14,6 +14,18 @@ class ConsumptionsController < ApplicationController
     @consumptions = scope.order(recorded_at: :desc, created_at: :desc)
                         .offset((@page - 1) * PER_PAGE)
                         .limit(PER_PAGE)
+
+    respond_to do |format|
+      format.html
+      format.csv do
+        rows = scope.order(recorded_at: :desc)
+        send_data csv_export(rows), filename: "nexflow-readings-#{Date.current.iso8601}.csv", type: "text/csv"
+      end
+      format.json do
+        rows = scope.order(recorded_at: :desc)
+        render json: rows.map { |c| { meter: c.meter.slug, at: c.recorded_at.iso8601, value: c.value.to_f, unit: c.unit, source: c.source } }
+      end
+    end
   end
 
   def show
@@ -28,7 +40,7 @@ class ConsumptionsController < ApplicationController
     if @consumption.save
       redirect_to consumption_path(@consumption), notice: t("readings.created")
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -39,7 +51,7 @@ class ConsumptionsController < ApplicationController
     if @consumption.update(consumption_params)
       redirect_to consumption_path(@consumption), notice: t("readings.updated")
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -56,6 +68,16 @@ class ConsumptionsController < ApplicationController
   end
 
   private
+
+  def csv_export(rows)
+    require "csv"
+    CSV.generate do |csv|
+      csv << [ "meter", "recorded_at", "value", "unit", "source" ]
+      rows.each do |c|
+        csv << [ c.meter.slug, c.recorded_at.iso8601, c.value.to_s("F"), c.unit, c.source ]
+      end
+    end
+  end
 
   def filtered_consumptions
     scope = current_user.consumptions.includes(meter: :utility_type)

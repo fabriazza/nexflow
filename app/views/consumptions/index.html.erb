@@ -6,7 +6,9 @@
     <p class="mt-1 text-[12px] text-dim"><%= t("readings.subtitle") %></p>
   </div>
   <div class="flex flex-wrap items-center gap-2">
-    <%= link_to t("readings.import"), "#", class: "btn" %>
+    <%= link_to t("readings.export") + " CSV", consumptions_path(request.query_parameters.merge(format: :csv)), class: "btn" %>
+    <%= link_to t("readings.export") + " JSON", consumptions_path(request.query_parameters.merge(format: :json)), class: "btn" %>
+    <%= link_to t("readings.import"), new_import_path, class: "btn" %>
     <%= link_to t("readings.new"), new_consumption_path, class: "btn btn-primary" %>
   </div>
 </div>

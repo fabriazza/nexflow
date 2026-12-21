@@ -1,0 +1,54 @@
+<% content_for :title, t("sources.title") %>
+<div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <h1 class="font-display text-3xl font-semibold leading-none tracking-wide"><%= t("sources.title") %></h1>
+    <p class="mt-1 text-[12px] text-dim"><%= t("sources.subtitle") %></p>
+  </div>
+  <%= link_to t("sources.new"), new_ingestion_source_path, class: "btn btn-primary" %>
+</div>
+
+<div class="panel">
+  <% if @sources.any? %>
+    <div class="overflow-x-auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th><%= t("sources.name") %></th>
+            <th><%= t("sources.kind") %></th>
+            <th><%= t("common.status") %></th>
+            <th><%= t("sources.last_seen") %></th>
+            <th><%= t("sources.last_error") %></th>
+            <th><%= t("sources.events") %></th>
+            <th class="text-right"><%= t("common.actions") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @sources.each do |source| %>
+            <tr>
+              <td><%= link_to source.name, ingestion_source_path(source), class: "text-text no-underline hover:text-blue" %></td>
+              <td><span class="badge"><%= t("sources.kinds.#{source.kind}") %></span></td>
+              <td>
+                <span class="badge <%= source.enabled? ? "badge-ok" : "" %>"><%= source.enabled? ? t("common.enabled") : t("common.disabled") %></span>
+              </td>
+              <td class="text-sub"><%= source.last_seen_at ? l(source.last_seen_at, format: :short) : t("common.never") %></td>
+              <td class="<%= source.last_error.present? ? "text-danger" : "text-dim" %>"><%= truncate(source.last_error.to_s, length: 60).presence || "—" %></td>
+              <td class="text-sub"><%= @events_counts[source.id] || 0 %></td>
+              <td class="text-right">
+                <div class="inline-flex items-center gap-2">
+                  <%= link_to t("common.edit"), edit_ingestion_source_path(source), class: "link-quiet text-[12px]" %>
+                  <%= link_to t("common.delete"), ingestion_source_path(source), data: { turbo_method: :delete, turbo_confirm: t("common.confirm") }, class: "text-danger text-[12px] no-underline hover:underline" %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="p-6">
+      <%= render "shared/empty", message: t("sources.no_records") do %>
+        <%= link_to t("sources.new"), new_ingestion_source_path, class: "btn btn-primary" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>
