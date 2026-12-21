@@ -1,13 +1,13 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
   user: one
-  utility_type: one
+  meter: one
   value: 9.99
-  reading_date: 2025-12-20
+  recorded_at: 2025-12-20 12:00:00
+  source: manual
 
 two:
   user: two
-  utility_type: two
+  meter: two
   value: 9.99
-  reading_date: 2025-12-20
+  recorded_at: 2025-12-20 12:00:00
+  source: manual

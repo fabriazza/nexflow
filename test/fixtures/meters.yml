@@ -1,0 +1,17 @@
+one:
+  user: one
+  utility_type: electricity
+  name: Electricity
+  slug: electricity
+  reading_mode: interval
+  unit: kWh
+  active: true
+
+two:
+  user: two
+  utility_type: gas
+  name: Gas
+  slug: gas
+  reading_mode: interval
+  unit: m³
+  active: true
