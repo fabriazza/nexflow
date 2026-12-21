@@ -1,7 +1,7 @@
 class ConsumptionsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_consumption, only: [:show, :edit, :update, :destroy]
-  before_action :set_utility_types, only: [:index, :new, :edit, :create, :update]
+  before_action :set_consumption, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_utility_types, only: [ :index, :new, :edit, :create, :update ]
 
   def index
     @consumptions = current_user.consumptions.includes(:utility_type)
@@ -21,9 +21,9 @@ class ConsumptionsController < ApplicationController
 
   def create
     @consumption = current_user.consumptions.build(consumption_params)
-    
+
     if @consumption.save
-      redirect_to @consumption, notice: 'Consumption was successfully created.'
+      redirect_to @consumption, notice: "Consumption was successfully created."
     else
       render :new, status: :unprocessable_entity
     end
@@ -34,7 +34,7 @@ class ConsumptionsController < ApplicationController
 
   def update
     if @consumption.update(consumption_params)
-      redirect_to @consumption, notice: 'Consumption was successfully updated.'
+      redirect_to @consumption, notice: "Consumption was successfully updated."
     else
       render :edit, status: :unprocessable_entity
     end
@@ -42,13 +42,13 @@ class ConsumptionsController < ApplicationController
 
   def destroy
     @consumption.destroy
-    redirect_to consumptions_url, notice: 'Consumption was successfully deleted.'
+    redirect_to consumptions_url, notice: "Consumption was successfully deleted."
   end
 
   def monthly_summary
     consumptions = current_user.consumptions
     monthly_data = Consumption.monthly_summary_data(consumptions)
-    
+
     render json: Consumption.format_monthly_summary(monthly_data)
   end
 
@@ -65,5 +65,4 @@ class ConsumptionsController < ApplicationController
   def consumption_params
     params.require(:consumption).permit(:utility_type_id, :value, :reading_date)
   end
-
 end
