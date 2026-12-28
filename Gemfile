@@ -4,7 +4,7 @@ gem "rails", "~> 8.1.4"
 
 gem "bootsnap", require: false
 gem "cssbundling-rails", "~> 1.4"
-gem "csv", "~> 3.3"
+gem "csv", "~> 3.4"
 gem "devise", "~> 5.0"
 gem "jbuilder"
 gem "jsbundling-rails", "~> 1.3"
